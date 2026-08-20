@@ -24,10 +24,10 @@ import info.openrocket.core.util.BuildProperties;
 public class Splash {
 	
 	// The right edge of the text base line for the version string
-	private static final int VERSION_POSITION_X = 617;
-	private static final int VERSION_POSITION_Y = 150;
-	private static final Font VERSION_FONT = new Font(Font.SANS_SERIF, Font.BOLD, 14);
-	private static final Color VERSION_COLOR = Color.WHITE;
+	private static final int VERSION_POSITION_X = 615;
+	private static final int VERSION_POSITION_Y = 250;
+	private static final Font VERSION_FONT = new Font(Font.SANS_SERIF, Font.BOLD, 13);
+	private static final Color VERSION_COLOR = new Color(200, 210, 225);
 	
 	
 	/**
@@ -62,7 +62,7 @@ public class Splash {
 	
 	
 	private static void drawVersionNumber(Graphics2D g2) {
-		String text = "Orbixa Space " + BuildProperties.getVersion();
+		String text = "v" + BuildProperties.getVersion();
 		GlyphVector gv = VERSION_FONT.createGlyphVector(g2.getFontRenderContext(), text);
 		
 		Rectangle2D rect = gv.getVisualBounds();
@@ -70,7 +70,6 @@ public class Splash {
 		
 		g2.setColor(VERSION_COLOR);
 		g2.drawGlyphVector(gv, (float) (VERSION_POSITION_X - width), VERSION_POSITION_Y);
-		
 	}
 	
 	
